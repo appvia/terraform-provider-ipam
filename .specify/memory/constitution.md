@@ -2,9 +2,9 @@
 
 > **DRAFT** - not yet ratified. The platform team owns this file. Changes land through a pull request to `appvia/agentic-delivery` and reach product repos through repo-sync.
 
-**Version**: 0.3.1-draft | **Ratified**: pending | **Last amended**: 2026-11-13
+**Version**: 0.6.0-draft | **Ratified**: pending | **Last amended**: 2026-12-08
 
-This constitution sets the non-negotiables for every Requirement, spec, plan and Story delivered through the spec-driven pipeline. Agents and humans read it before writing a brief, spec, design or Story. A design that breaks a rule here must say so in its Constitution Check and get the gate approver's explicit sign-off.
+This constitution sets the non-negotiables for every Requirement, spec, plan and Story delivered through the spec-driven pipeline. Agents and humans read it before writing a brief, spec, design or Story. A design that breaks a rule here must list the exception in its Constitution Check. The G3 approver's `gate:design-approved` on the merged design is the explicit, recorded sign-off for every exception listed there, and only for those; no further approval is needed to build with them.
 
 ## Core principles
 
@@ -21,11 +21,12 @@ Each principle bullet carries a stable id, `C-<roman>.<n>` (roman numeral of the
 
 ### II. Test standards
 
-- **C-II.1** Every acceptance criterion (`AC-n`) is proven by at least one named automated test, and the PR maps each AC to its test.
+- **C-II.1** Every acceptance criterion (`AC-n`) has proof, and the PR maps each AC to it. An AC about behaviour is proven by at least one named automated test. An AC about a document's structure (it exists, its Markdown is well formed, its paths and links resolve, it validates against a schema) is proven by a general-purpose tool that CI runs over the repository's documents, such as a Markdown linter, a link checker or a schema validator, never by a test in the product's test suite. An AC about what a document or decision says (a spec, an ADR, a runbook) is proven by review against the AC, not by a test.
 - **C-II.2** A Bug fix starts with a failing regression test for the violated AC, and the fix follows in a later commit. A Bug that cites a constitution rule (`C-n.m`) instead starts with an automated check (CI job, lint or test) that fails while that rule is broken, and the fix follows in a later commit.
 - **C-II.3** Tests are deterministic: no fixed sleeps, no reliance on wall-clock timing, no network calls to real third-party services.
 - **C-II.4** CI runs the full test suite on every pull request. A red build is never merged.
 - **C-II.5** Tests may not be skipped, deleted or weakened to make a build pass.
+- **C-II.6** Tests prove the product, not themselves. A test does not assert on prose: it reads a document only when code or tooling consumes it (a schema, generated output, an executed example). A test never reads Markdown documentation, whether to match its wording or to check its headings, links or structure. A test exercises the repository's own code; it does not prove an AC by running behaviour defined inside the test itself, such as a reference implementation of a contract the product does not yet implement. Shared fakes and test doubles for the product's dependencies are fine.
 
 ### III. Technology choice
 
@@ -33,7 +34,7 @@ Each principle bullet carries a stable id, `C-<roman>.<n>` (roman numeral of the
 - **C-III.2** The product's stack is chosen in the design stage and recorded, with the reason, in an ADR under the spec (`specs/<REQ>/decisions/`). It is approved at G3 with the design.
 - **C-III.3** Every language, SDK and tool the repo uses (compilers, runtimes, linters, formatters, generators, CLIs) is declared in `mise.toml` with an exact version and locked in a committed `mise.lock` for every CI platform. Tools come from mise backends that verify downloads; the `asdf` and `vfox` plugin backends are not used.
 - **C-III.4** CI installs those tools only through mise from `mise.toml` and `mise.lock` in locked mode (for example `jdx/mise-action` with `MISE_LOCKED=1`), and pins no tool version anywhere else; a lint or setup action uses the binary mise installed. CI builds, tests and lints on every pull request. The pipeline's pr-verify and F4 checks read those CI results.
-- **C-III.5** Language package dependencies keep their ecosystem lockfile (`go.sum`, `package-lock.json`, `.terraform.lock.hcl`). Anything mise cannot install is an exception recorded in the design's Constitution Check and approved at G3.
+- **C-III.5** Language package dependencies keep their ecosystem lockfile (`go.sum`, `package-lock.json`, `.terraform.lock.hcl`). Anything else mise cannot install is an exception listed in the design's Constitution Check, which G3 approves. The one standing exception is a download that a platform tool pack in `appvia/agentic-delivery` allows for a stack the product's registry entry lists, such as the Playwright browsers of the `frontend` pack: the platform team approved the pack, so the design lists no exception for it.
 - **C-III.6** When an org skill exists for the stack (for example `typescript-node` or `terraform-module`), the design names it. When none exists, the design states the build, test and lint commands explicitly, and a new skill can be proposed to `appvia/agent-skills`.
 - **C-III.7** Infrastructure as code is never applied by agents.
 
@@ -60,3 +61,4 @@ Each principle bullet carries a stable id, `C-<roman>.<n>` (roman numeral of the
 - This constitution overrides local conventions when they conflict.
 - An amendment is a pull request that states the change, the reason and the migration for in-flight work. The platform team and at least one product owner approve it.
 - Versions follow semantic versioning: MAJOR removes or redefines a principle, MINOR adds one, PATCH clarifies wording.
+- While the version is 0.x and marked `-draft`, the constitution is not ratified: a MINOR bump may also remove or redefine a principle. Ratification sets 1.0.0, and the MAJOR rule applies from then on.
