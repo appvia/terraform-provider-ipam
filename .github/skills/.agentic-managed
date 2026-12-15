@@ -4,7 +4,6 @@
 # appvia/agent-skills@skills-v2026.12.08-3f1d98b
 ac-test-mapping
 go
-spec-kit
 terraform-module
 terraform-schema
 terraform-test
