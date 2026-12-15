@@ -21,6 +21,7 @@ Terraform users can add, remove an unused range, rename or change a range on an 
 - Derive state-upgrade names with the library migration helper.
 - Preserve the flat CIDR set as computed output after named ranges are introduced.
 - Reject child-pool named range changes at plan time with no replacement or state change.
+- Match the library and CLI accepted/rejected outcomes and failure categories for equivalent range updates (FR-18, AC-18, AC-19, NFR-2, NFR-5).
 
 ## Out of scope
 
