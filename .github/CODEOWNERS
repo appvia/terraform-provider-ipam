@@ -1,7 +1,6 @@
 # BEGIN agentic-delivery
 # Managed by appvia/agentic-delivery (repo-sync). Lines outside this block are yours.
 * @appvia/terraform-provider-ipam-delivery
-specs/** @appvia/terraform-provider-ipam-product-owners @appvia/terraform-provider-ipam-tech-leads
 openspec/specs/** @appvia/terraform-provider-ipam-tech-leads
 openspec/changes/** @appvia/terraform-provider-ipam-product-owners
 openspec/changes/**/design.md @appvia/terraform-provider-ipam-tech-leads
