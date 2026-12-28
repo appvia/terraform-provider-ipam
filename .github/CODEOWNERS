@@ -3,7 +3,7 @@
 * @appvia/terraform-provider-ipam-delivery
 openspec/specs/** @appvia/terraform-provider-ipam-tech-leads
 openspec/changes/** @appvia/terraform-provider-ipam-product-owners
-openspec/changes/**/design.md @appvia/terraform-provider-ipam-tech-leads
 openspec/changes/**/threat-model.md @appvia/terraform-provider-ipam-tech-leads
+openspec/changes/**/design.md @appvia/terraform-provider-ipam-product-owners @appvia/terraform-provider-ipam-tech-leads
 openspec/changes/**/tasks.md @appvia/terraform-provider-ipam-product-owners @appvia/terraform-provider-ipam-tech-leads
 # END agentic-delivery
